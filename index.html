@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIDDO WOOD | Handcrafted Wooden Toys, Birthday Surprises & Plaques</title>
+  
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <script src="https://tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Fredoka', 'sans-serif'],
+            body: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFDF8',
+            beige: '#F7EFE5',
+            woodDark: '#6F4538',
+            woodWarm: '#8D5B4C',
+            woodLight: '#C88A55',
+            rRed: '#FF6B6B',
+            rOrange: '#FF9F43',
+            rYellow: '#FECA57',
+            rGreen: '#1DD1A1',
+            rBlue: '#54A0FF',
+            rPurple: '#A29BFE',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #FFFDF8;
+      color: #4A3228;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .rainbow-bar {
+      background: linear-gradient(90deg, #FF6B6B, #FF9F43, #FECA57, #1DD1A1, #54A0FF, #A29BFE);
+    }
+
+    .rainbow-btn {
+      background: linear-gradient(135deg, #FF6B6B 0%, #FF9F43 35%, #1DD1A1 70%, #54A0FF 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 6s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .package-card {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+    }
+
+    .package-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 35px -10px rgba(141, 91, 76, 0.18);
+    }
+
+    .package-card img {
+      transition: transform 0.5s ease;
+    }
+
+    .package-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .wood-bg {
+      background-color: #F7EFE5;
+      background-image: radial-gradient(#C88A55 0.5px, transparent 0.5px), radial-gradient(#C88A55 0.5px, #F7EFE5 0.5px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rYellow selection:text-woodDark">
+
+  <div class="h-1.5 w-full rainbow-bar fixed top-0 left-0 z-50"></div>
+
+  <!-- Header -->
+  <header class="sticky top-1.5 z-40 bg-cream/95 backdrop-blur-md border-b border-woodLight/20 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-woodLight shadow-sm bg-white flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+            <img src="logo.png" alt="KIDDO WOOD Logo" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <span class="font-heading text-2xl sm:text-3xl font-bold text-woodDark tracking-tight block leading-none">
+              KIDDO <span class="text-woodLight">WOOD</span>
+            </span>
+            <span class="text-[11px] sm:text-xs text-woodWarm font-medium tracking-wide">
+              Toys • Surprises • Plaques
+            </span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center space-x-8 font-medium text-woodDark">
+          <a href="#home" class="hover:text-rRed transition-colors">Home</a>
+          <a href="#packages" class="hover:text-rOrange transition-colors">Our Packages</a>
+          <a href="#why-us" class="hover:text-rGreen transition-colors">Why Choose Us</a>
+          <a href="#reviews" class="hover:text-rBlue transition-colors">Reviews</a>
+          <a href="mailto:daptoysofficial@gmail.com" class="px-5 py-2.5 rounded-full bg-woodDark text-white font-semibold hover:bg-woodWarm transition-all transform hover:scale-105 active:scale-95 shadow-md">
+            Contact Us
+          </a>
+        </nav>
+
+        <button id="mobile-menu-btn" aria-label="Open Menu" class="md:hidden p-2.5 rounded-xl bg-beige text-woodDark hover:bg-woodLight/20 transition focus:outline-none">
+          <svg id="menu-icon" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="close-icon" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-woodLight/20 px-4 pt-3 pb-6 space-y-3 shadow-lg">
+      <a href="#home" class="mobile-link block py-2.5 px-4 rounded-xl font-medium text-woodDark hover:bg-beige">Home</a>
+      <a href="#packages" class="mobile-link block py-2.5 px-4 rounded-xl font-medium text-woodDark hover:bg-beige">Our Packages</a>
+      <a href="#why-us" class="mobile-link block py-2.5 px-4 rounded-xl font-medium text-woodDark hover:bg-beige">Why Choose Us</a>
+      <a href="#reviews" class="mobile-link block py-2.5 px-4 rounded-xl font-medium text-woodDark hover:bg-beige">Reviews</a>
+      <a href="mailto:daptoysofficial@gmail.com" class="block text-center py-3 px-4 rounded-xl bg-woodDark text-white font-semibold shadow">
+        Email: daptoysofficial@gmail.com
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden wood-bg">
+    <div class="hidden sm:block absolute top-10 left-8 opacity-80 animate-float pointer-events-none">
+      <svg width="130" height="75" viewBox="0 0 140 80" fill="none">
+        <path d="M10 75C10 39.1015 39.1015 10 75 10C110.899 10 140 39.1015 140 75" stroke="#FF6B6B" stroke-width="10" stroke-linecap="round"/>
+        <path d="M24 75C24 46.8335 46.8335 24 75 24C103.167 24 126 46.8335 126 75" stroke="#FECA57" stroke-width="10" stroke-linecap="round"/>
+        <path d="M38 75C38 54.5655 54.5655 38 75 38C95.4345 38 112 54.5655 112 75" stroke="#1DD1A1" stroke-width="10" stroke-linecap="round"/>
+        <path d="M52 75C52 62.2975 62.2975 52 75 52C87.7025 52 98 62.2975 98 75" stroke="#54A0FF" stroke-width="10" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-woodLight/30 shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-rRed"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-rYellow"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-rGreen"></span>
+            <span class="text-xs sm:text-sm font-semibold text-woodDark">Handcrafted with Love in Sri Lanka</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-woodDark leading-tight">
+            Magical <span class="text-rRed">Wooden Toys</span>, Birthday Surprises & <span class="text-woodLight">Plaques!</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-woodWarm max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Bring pure joy to little ones with eco-friendly handcrafted wooden toys, unforgettable kids' birthday surprise setups, and custom-engraved wooden commemorative plaques.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+            <a href="#packages" class="rainbow-btn text-white font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 active:scale-95 transition-all text-center">
+              Explore Our 3 Packages
+            </a>
+            <a href="mailto:daptoysofficial@gmail.com" class="bg-white text-woodDark border-2 border-woodLight/40 font-semibold text-base sm:text-lg px-8 py-4 rounded-2xl hover:bg-beige transition-all text-center">
+              Email Us Directly
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-72 h-72 sm:w-96 sm:h-96 animate-float">
+            <div class="absolute inset-0 rounded-full rainbow-bar opacity-25 blur-xl"></div>
+            <div class="relative w-full h-full rounded-full bg-white p-4 shadow-2xl border-4 border-woodLight/40 flex items-center justify-center overflow-hidden">
+              <img src="logo.png" alt="KIDDO WOOD Emblem" class="w-full h-full object-contain rounded-full" />
+            </div>
+            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-white px-5 py-2 rounded-full shadow-lg border border-woodLight/30 flex items-center gap-2 whitespace-nowrap">
+              <span class="text-lg">🧸</span>
